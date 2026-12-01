@@ -9,31 +9,24 @@ from typing import List, Optional
 #         self.right = right
 class Solution:
     def findDuplicateSubtrees(self, root: Optional[TreeNode]) -> List[Optional[TreeNode]]:
-        signature_to_id = {}
-        id_count = defaultdict(int)
+        count = {}
         result = []
-        next_id = 1
 
-        def dfs(node: Optional[TreeNode]) -> int:
-            nonlocal next_id
+        def dfs(node):
             if not node:
-                return 0
+                return "#"
 
-            left_id = dfs(node.left)
-            right_id = dfs(node.right)
-            signature = (left_id, node.val, right_id)
+            left = dfs(node.left)
+            right = dfs(node.right)
 
-            if signature not in signature_to_id:
-                signature_to_id[signature] = next_id
-                next_id += 1
+            subtree = f'{node.val}, {left}, {right}'
 
-            sub_id = signature_to_id[signature]
-            id_count[sub_id] += 1
+            count[subtree] = count.get(subtree, 0) + 1
 
-            if id_count[sub_id] == 2:
+            if count[subtree] == 2:
                 result.append(node)
-
-            return sub_id
+            
+            return subtree
 
         dfs(root)
         return result
