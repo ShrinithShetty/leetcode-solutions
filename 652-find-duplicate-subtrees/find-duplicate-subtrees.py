@@ -1,6 +1,3 @@
-from collections import defaultdict
-from typing import List, Optional
-
 # Definition for a binary tree node.
 # class TreeNode:
 #     def __init__(self, val=0, left=None, right=None):
@@ -8,25 +5,27 @@ from typing import List, Optional
 #         self.left = left
 #         self.right = right
 class Solution:
-    def findDuplicateSubtrees(self, root: Optional[TreeNode]) -> List[Optional[TreeNode]]:
-        count = {}
+    def findDuplicateSubtrees(self, root: TreeNode | None) -> list[TreeNode | None]:
         result = []
+        dict = {}
 
-        def dfs(node):
-            if not node:
-                return "#"
+        def dfs(root):
+            if not root:
+                return '#'
 
-            left = dfs(node.left)
-            right = dfs(node.right)
+            left = dfs(root.left)
+            right = dfs(root.right)
 
-            subtree = f'{node.val}, {left}, {right}'
-
-            count[subtree] = count.get(subtree, 0) + 1
-
-            if count[subtree] == 2:
-                result.append(node)
+            subtree = f'{root.val},{left},{right}'
             
+            
+            dict[subtree] = dict.get(subtree, 0) + 1
+
+            if dict[subtree] == 2:
+                result.append(root)
+
             return subtree
 
         dfs(root)
+
         return result
